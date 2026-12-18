@@ -66,9 +66,10 @@ P peek, E mend, M mute, ? help, R rematch.
 
 Screenshots are staged by the game's own autopilot (`?shot=cover` and friends)
 and rendered in headless Chromium at 1280x720: the cover is the round-5 ledger
-table at peak density (trick 4 of round 5, K♦ trump beating Q♦ in the centre,
-combo x4 burning, bid 5 with 4 tricks taken, peek revealing his hand, life
-17 vs 9, score 486 vs 342), then the title mechanic diagram, the win screen
+table at peak density (trick 2 of round 5, six cards in each hand, K♠ trump
+beating Q♠ in the centre, combo x4 burning, bid 5 with 2 tricks taken and
+3 of the last 6 needed for exact x3, peek revealing his hand, life 17 vs 9,
+score 486 vs 342), then the title mechanic diagram, the win screen
 and the loss screen. A 300-match simulation of a
 greedy player against the croupier AI ends every match in 4.5 rounds on
 average (exact-bid rate 25% after calibrating the bid suggestion over

@@ -17,18 +17,18 @@ export function button(ctx, x, y, w, h, label, action, opts = {}) {
 }
 export function playerCardRects() {
   const hand = G.you.hand, n = hand.length;
-  const cw = n > 6 ? 104 : 118, ch = cw * 1.42;
-  const spacing = n > 1 ? (n <= 4 ? 124 : n === 5 ? 114 : n === 6 ? 106 : 96) : 0;
+  const cw = n > 6 ? 108 : 122, ch = cw * 1.42;
+  const spacing = n > 1 ? (n <= 4 ? 136 : n === 5 ? 126 : n === 6 ? 112 : 100) : 0;
   const total = spacing * (n - 1) + cw;
-  const x0 = 640 - total / 2, y = 492;
+  const x0 = 640 - total / 2, y = 480;
   return hand.map((card, i) => ({ card, x: x0 + i * spacing, y: y + Math.abs(i - (n - 1) / 2) * 4, w: cw, h: ch, angle: (i - (n - 1) / 2) * 0.035 }));
 }
 function opponentCardRects() {
   const hand = G.croupier.hand, n = hand.length;
-  const cw = n > 6 ? 84 : 96, ch = cw * 1.42;
-  const spacing = n > 1 ? (n <= 4 ? 102 : n === 5 ? 96 : n === 6 ? 90 : 82) : 0;
+  const cw = n > 6 ? 90 : 100, ch = cw * 1.42;
+  const spacing = n > 1 ? (n <= 4 ? 114 : n === 5 ? 106 : n === 6 ? 96 : 86) : 0;
   const total = spacing * (n - 1) + cw;
-  const x0 = 640 - total / 2, y = 84;
+  const x0 = 640 - total / 2, y = 82;
   return hand.map((card, i) => ({ card, x: x0 + i * spacing, y: y + Math.abs(i - (n - 1) / 2) * 3, w: cw, h: ch, angle: (i - (n - 1) / 2) * -0.03 }));
 }
 export function drawBackground(ctx) {
@@ -191,24 +191,28 @@ function sidePanel(ctx, x, side, isYou) {
   trickPips(ctx, x + 24, top + 162, side.tricks, side.bid, isYou ? '#7be495' : '#ff7a59');
   text(ctx, 'gold ring = bid target', x + 94, top + 184, 11, '#b8a888', 'center', 700, 'Arial, sans-serif');
   comboMeter(ctx, x + 14, top + 216, side.combo, side.shield);
-  text(ctx, `SCORE ${side.score}`, x + 94, top + 278, 22, '#ffe9a8', 'center', 900, 'Arial, sans-serif');
-  text(ctx, `\u25c6 ${side.shards} SHARDS  ·  EXACT ${side.exactBids}`, x + 94, top + 306, 14, '#ffd166', 'center', 900, 'Arial, sans-serif');
+  text(ctx, `SCORE ${side.score}`, x + 94, top + 278, 27, '#ffe9a8', 'center', 900, 'Arial, sans-serif');
+  text(ctx, `${side.shards} SHARDS · EXACT ${side.exactBids}`, x + 94, top + 308, 15, '#ffd166', 'center', 900, 'Arial, sans-serif');
   if (isYou) {
-    text(ctx, 'THE LEDGER', x + 94, top + 340, 13, '#ffd166', 'center', 900, 'Arial, sans-serif');
-    G.ledger.slice(0, 6).forEach((line, i) =>
-      text(ctx, line.length > 29 ? line.slice(0, 28) + '\u2026' : line, x + 94, top + 363 + i * 20, 11.5, i === 0 ? '#fff3c4' : '#b8a888', 'center', 700, 'Arial, sans-serif'));
-  } else {
-    text(ctx, 'FACE POWERS \u00d712', x + 94, top + 340, 13, '#ffd166', 'center', 900, 'Arial, sans-serif');
-    [11, 12, 13].forEach((r, i) =>
-      text(ctx, FACE_POWERS[r].text, x + 94, top + 364 + i * 22, 12, '#e8d5ae', 'center', 800, 'Arial, sans-serif'));
-    text(ctx, 'A \u00b7 Ledger Ace, cost 5', x + 94, top + 430, 12, '#e8d5ae', 'center', 800, 'Arial, sans-serif');
     const need = side.bid === null ? null : side.bid - side.tricks;
-    const intent = need === null ? 'INTENT: sizing his bid'
-      : need <= 0 ? 'INTENT: bid made — ducking'
-      : need >= side.hand.length && side.hand.length > 0 ? 'INTENT: must win EVERY trick'
-      : `INTENT: hunting ${need} more trick${need === 1 ? '' : 's'}`;
-    text(ctx, intent, x + 94, top + 446, 12, '#5ec8ff', 'center', 900, 'Arial, sans-serif');
-    text(ctx, G.stamps.length ? `STAMPS ${G.stamps.length}/9: ${G.stamps[G.stamps.length - 1]}` : 'STAMPS: earn exact/combo', x + 94, top + 466, 11.5, '#ffd166', 'center', 900, 'Arial, sans-serif');
+    rr(ctx, x + 14, top + 330, 160, 62, 12);
+    ctx.fillStyle = need === 0 ? '#14532d' : '#431407'; ctx.fill();
+    ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 2.5; ctx.stroke();
+    text(ctx, need === null ? 'BID 0-8' : need > 0 ? `NEED ${need} MORE` : need === 0 ? 'ON YOUR BID!' : `${-need} OVER!`,
+      x + 94, top + 352, 21, '#ffe9a8', 'center', 900, 'Arial, sans-serif');
+    text(ctx, 'EXACT BID PAYS x3', x + 94, top + 378, 16, '#7be495', 'center', 900, 'Arial, sans-serif');
+    text(ctx, G.stamps.length ? `STAMPS ${G.stamps.length}/9` : 'STAMPS 0/9', x + 94, top + 418, 17, '#ffd166', 'center', 900, 'Arial, sans-serif');
+    text(ctx, G.stamps[G.stamps.length - 1] || 'earn exact / combo', x + 94, top + 444, 15, '#e8d5ae', 'center', 900, 'Arial, sans-serif');
+  } else {
+    const need = side.bid === null ? null : side.bid - side.tricks;
+    rr(ctx, x + 14, top + 330, 160, 62, 12);
+    ctx.fillStyle = '#2a0a12'; ctx.fill();
+    ctx.strokeStyle = '#ff7a59'; ctx.lineWidth = 2.5; ctx.stroke();
+    text(ctx, need === null ? 'SIZING BID' : need <= 0 ? 'BID MADE' : `HUNTS ${need} MORE`,
+      x + 94, top + 352, 20, '#ffb3a0', 'center', 900, 'Arial, sans-serif');
+    text(ctx, 'MISS = VAULT BURNS', x + 94, top + 378, 15, '#ff7a59', 'center', 900, 'Arial, sans-serif');
+    text(ctx, '12 FACE POWERS', x + 94, top + 418, 17, '#ffd166', 'center', 900, 'Arial, sans-serif');
+    text(ctx, 'J shield · Q holds · K tithe', x + 94, top + 444, 14, '#e8d5ae', 'center', 900, 'Arial, sans-serif');
   }
 }
 export function drawTrumpWheel(ctx, cx, cy, r) {
@@ -252,10 +256,10 @@ function drawCounters(ctx) {
   ];
   let x = 214;
   for (const [label, color] of items) {
-    const w = label.length * 8.9 + 18;
+    const w = label.length * 9.6 + 18;
     rr(ctx, x, 44, w, 30, 9); ctx.fillStyle = 'rgba(8,6,4,.82)'; ctx.fill();
     ctx.strokeStyle = 'rgba(255,209,102,.55)'; ctx.lineWidth = 1.5; ctx.stroke();
-    text(ctx, label, x + w / 2, 60, 14, color, 'center', 900, 'Arial, sans-serif');
+    text(ctx, label, x + w / 2, 60, 15, color, 'center', 900, 'Arial, sans-serif');
     x += w + 8;
   }
 }
@@ -291,11 +295,11 @@ function bidRacePanel(ctx, x, y) {
 function payoutPanel(ctx, x, y) {
   panel(ctx, x, y, 174, 150, 'EXACT PAYOUT');
   const need = G.you.bid === null ? null : G.you.bid - G.you.tricks;
-  text(ctx, need === null ? 'bid to see payout' : need > 0 ? `need ${need} more trick${need === 1 ? '' : 's'}` : need === 0 ? 'ON YOUR BID — hold!' : `${-need} over your bid!`,
-    x + 87, y + 48, 17, need === 0 ? '#7be495' : '#ffe9a8', 'center', 900, 'Arial, sans-serif');
-  text(ctx, G.you.roundPoints ? `banked ${G.you.roundPoints} \u2192 x3 = ${G.you.roundPoints * 3}` : 'round score TRIPLES', x + 87, y + 78, 15, '#ffd166', 'center', 900, 'Arial, sans-serif');
-  text(ctx, G.you.bid === null ? '' : `exact burns his vault ${2 + G.you.bid}`, x + 87, y + 104, 14, '#ff7a59', 'center', 900, 'Arial, sans-serif');
-  text(ctx, `combo x${Math.max(1, G.you.combo)} pays ${10 * Math.max(1, G.you.combo)}/trick`, x + 87, y + 130, 13, '#ff9f1c', 'center', 900, 'Arial, sans-serif');
+  text(ctx, need === null ? 'bid to see payout' : need > 0 ? `need ${need} more` : need === 0 ? 'ON YOUR BID — hold!' : `${-need} over your bid!`,
+    x + 87, y + 48, 19, need === 0 ? '#7be495' : '#ffe9a8', 'center', 900, 'Arial, sans-serif');
+  text(ctx, G.you.roundPoints ? `banked ${G.you.roundPoints} \u2192 ${G.you.roundPoints * 3}` : 'score TRIPLES', x + 87, y + 80, 17, '#ffd166', 'center', 900, 'Arial, sans-serif');
+  text(ctx, G.you.bid === null ? '' : `exact burns vault ${2 + G.you.bid}`, x + 87, y + 108, 16, '#ff7a59', 'center', 900, 'Arial, sans-serif');
+  text(ctx, `combo x${Math.max(1, G.you.combo)}: ${10 * Math.max(1, G.you.combo)}/trick`, x + 87, y + 134, 15, '#ff9f1c', 'center', 900, 'Arial, sans-serif');
 }
 export function drawTable(ctx) {
   drawBackground(ctx);
@@ -333,35 +337,35 @@ export function drawTable(ctx) {
   if (G.led) {
     const mine = G.led.by === 'you';
     const isLatest = !G.reply;
-    drawCard(ctx, (mine ? 408 : 764) + (isLatest ? slide * (mine ? -60 : 60) : 0),
-      286 + (isLatest ? slide * (mine ? 130 : -130) : 0), 108, 153, G.led.card,
+    drawCard(ctx, (mine ? 396 : 760) + (isLatest ? slide * (mine ? -60 : 60) : 0),
+      272 + (isLatest ? slide * (mine ? 130 : -130) : 0), 124, 176, G.led.card,
       { trump: G.led.card.suit === trumpSuit(), angle: mine ? -0.05 : 0.05 });
-    text(ctx, mine ? 'YOUR LEAD' : 'CROUPIER LEADS', mine ? 462 : 818, 458, 15, '#ffe9a8', 'center', 900, 'Arial, sans-serif');
+    text(ctx, mine ? 'YOUR LEAD' : 'CROUPIER LEADS', mine ? 458 : 822, 464, 17, '#ffe9a8', 'center', 900, 'Arial, sans-serif');
   }
   if (G.reply) {
     const mine = G.reply.by === 'you';
-    drawCard(ctx, (mine ? 408 : 764) + slide * (mine ? -60 : 60),
-      286 + slide * (mine ? 130 : -130), 108, 153, G.reply.card,
+    drawCard(ctx, (mine ? 396 : 760) + slide * (mine ? -60 : 60),
+      272 + slide * (mine ? 130 : -130), 124, 176, G.reply.card,
       { trump: G.reply.card.suit === trumpSuit(), angle: mine ? -0.05 : 0.05 });
-    text(ctx, mine ? 'YOUR REPLY' : 'HIS REPLY', mine ? 462 : 818, 458, 15, '#ffe9a8', 'center', 900, 'Arial, sans-serif');
+    text(ctx, mine ? 'YOUR REPLY' : 'HIS REPLY', mine ? 458 : 822, 464, 17, '#ffe9a8', 'center', 900, 'Arial, sans-serif');
   }
   if (G.phase === 'trickEnd' && G.led && G.reply) {
     const winner = trickWinner();
-    const wx = winner === 'you' ? 408 : 764;
+    const wx = winner === 'you' ? 396 : 760;
     ctx.save();
     ctx.shadowColor = 'rgba(255,170,40,.95)'; ctx.shadowBlur = 30;
-    rr(ctx, wx - 4, 282, 116, 161, 14);
+    rr(ctx, wx - 4, 268, 132, 184, 14);
     ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 4; ctx.stroke();
     ctx.restore();
   }
   drawChipStack(ctx, 548, 442, G.you.bid || 0, '#2f9e5f', `BID ${G.you.bid ?? '?'}`);
   drawChipStack(ctx, 732, 442, G.croupier.bid || 0, '#8f1d2c', `BID ${G.croupier.bid ?? '?'}`);
   if (G.toast && G.time < G.toastUntil) {
-    rr(ctx, 392, 214, 496, 60, 14);
+    rr(ctx, 392, 206, 496, 64, 14);
     ctx.fillStyle = 'rgba(20,10,4,.94)'; ctx.fill();
     ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 2.5; ctx.stroke();
-    text(ctx, G.toast, 640, 235, 18, '#ffd166', 'center', 900, 'Arial, sans-serif');
-    text(ctx, G.toastSub, 640, 260, 13.5, '#fff3c4', 'center', 700, 'Arial, sans-serif');
+    text(ctx, G.toast, 640, 228, 19, '#ffd166', 'center', 900, 'Arial, sans-serif');
+    text(ctx, G.toastSub, 640, 254, 15, '#fff3c4', 'center', 700, 'Arial, sans-serif');
   }
   const rects = playerCardRects();
   rects.forEach((r, i) => {

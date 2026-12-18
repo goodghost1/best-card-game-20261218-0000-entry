@@ -41,30 +41,30 @@ export function stageShot(name) {
   G.time = 10; G.toastUntil = 9999; G.auditUntil = 9999; G.peekUntil = 0;
   if (name === 'title') { G.phase = 'title'; return; }
   if (name === 'cover') {
-    // Trick 4 of round 5, mid-contest: combo x4 carried from round 4 plus
-    // three straight tricks, exact bid in reach, peek reveals his hand.
-    G.round = 5; G.trick = 4; G.startTrump = 0; G.phase = 'trickEnd';
+    // Trick 2 of round 5: six cards still in each hand, combo x4 carried
+    // from round 4, exact bid in reach, peek reveals his hand.
+    G.round = 5; G.trick = 2; G.startTrump = 0; G.phase = 'trickEnd';
     G.peekUntil = 9999;
-    Object.assign(G.you, { life: 17, score: 486, bid: 5, tricks: 4, streak: 4, combo: 4, shards: 4, shield: true, exactBids: 3, tricksTotal: 21, roundPoints: 100 });
+    Object.assign(G.you, { life: 17, score: 486, bid: 5, tricks: 2, streak: 4, combo: 4, shards: 4, shield: true, exactBids: 3, tricksTotal: 21, roundPoints: 70 });
     Object.assign(G.croupier, { life: 9, score: 342, bid: 3, tricks: 0, streak: 0, combo: 0, shards: 2, exactBids: 1, tricksTotal: 15, roundPoints: 0 });
     setHands(
-      [C(0, 14), C(1, 12), C(2, 11), C(3, 9)],
-      [C(0, 11), C(1, 14), C(2, 10), C(3, 8)],
+      [C(0, 14), C(2, 11), C(3, 9), C(1, 10), C(2, 13), C(3, 8)],
+      [C(0, 11), C(1, 14), C(0, 10), C(2, 8), C(3, 12), C(2, 13)],
     );
-    G.led = { by: 'you', card: C(3, 13) };
-    G.reply = { by: 'croupier', card: C(3, 12) };
+    G.led = { by: 'you', card: C(1, 13) };
+    G.reply = { by: 'croupier', card: C(1, 12) };
     G.leader = 'you'; G.turn = 'you'; G.selected = 0; G.holdTrump = true;
     G.deck = Array.from({ length: 36 }, (_, i) => C(i % 4, 2 + (i % 9)));
-    G.discard = [C(2, 5), C(3, 6), C(1, 4), C(0, 8), C(1, 9), C(2, 7)];
-    G.stats = { bestCombo: 4, powers: 9, tricksPlayed: 39, roundsPlayed: 4 };
+    G.discard = [C(2, 5), C(3, 6)];
+    G.stats = { bestCombo: 4, powers: 9, tricksPlayed: 37, roundsPlayed: 4 };
     G.stamps = ['EXACT x3', 'COMBO x4', 'TRUMP ACE'];
     G.ledger = [];
     logLedger('R4: bid 5 took 5 EXACT x3');
-    logLedger('Trick 3: YOU +40 (combo x4)');
+    logLedger('Trick 1: YOU +40 (combo x4)');
     logLedger('YOU K — tithe +2 shards');
     logLedger('Bids: you 5, croupier 3');
-    G.toast = 'YOU TAKE TRICK 4 — +40 · COMBO x4 BURNING';
-    G.toastSub = 'Bid 5, tricks 4 after this · exact x3 in reach · his Q holds trump: ♦ STAR stays';
+    G.toast = 'YOU TAKE TRICK 2 — +40 · COMBO x4 BURNING';
+    G.toastSub = 'Bid 5 · tricks 2 · need 3 of 6 · EXACT x3 · ♠ TIDE held';
     return;
   }
   if (name === 'table') {
